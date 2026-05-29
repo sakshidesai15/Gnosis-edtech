@@ -1,0 +1,6 @@
+{
+  "name": "Gnosis Edworks",
+  "description": "Comprehensive school transformation partner delivering innovative tech platforms, STEM/Space Science labs, and curated academic curricula.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
