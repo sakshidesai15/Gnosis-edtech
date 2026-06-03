@@ -51,58 +51,46 @@ export default function Header({ currentPage, setCurrentPage, openSearchOverlay 
 
   const navItems: { id: PageId; label: string }[] = [
     { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About Us' },
-    { id: 'services', label: 'Services' },
-    { id: 'products', label: 'Products' },
-    { id: 'franchise', label: 'Franchise' },
-    { id: 'investors', label: 'Investors' },
-    { id: 'blog', label: 'Blog' },
+    { id: 'about', label: 'About / Promoter Desk' },
+    { id: 'products', label: 'Education Ecosystem' },
+    { id: 'investors', label: 'Investor Desk' },
+    { id: 'services', label: 'Services / Solutions' },
     { id: 'contact', label: 'Contact' },
   ];
 
-  // Determine if header should hover over dark (on Home Hero) or light (on internal pages)
-  const isDarkHeroPage = currentPage === 'home' && !isScrolled;
+  // Determine if header should hover over dark or light - make it dark luxury in keeping with the gold & navy corporate theme
+  const isDarkHeroPage = true;
 
   return (
     <header
       id="main-app-header"
-      className={`sticky top-0 z-50 transition-all duration-300 w-full font-sans ${
+      className={`sticky top-0 z-50 transition-all duration-300 w-full font-display ${
         isScrolled
-          ? 'bg-white/80 backdrop-blur-md border-b border-slate-200/80 shadow-md'
-          : isDarkHeroPage
-            ? 'bg-[#0A1128]/90 backdrop-blur-sm border-b border-white/5'
-            : 'bg-white border-b border-slate-100'
+          ? 'bg-[#0B1F3A]/95 backdrop-blur-md border-b border-[#D4AF37]/30 shadow-lg shadow-[#000]/30'
+          : 'bg-[#0B1F3A] border-b border-white/5'
       }`}
     >
       {/* Upper Advisory Strip */}
       <div 
-        className={`text-[10.5px] font-mono tracking-wide py-2 px-4 sm:px-6 lg:px-8 border-b flex flex-wrap justify-between items-center gap-2 transition-colors duration-300 ${
-          isDarkHeroPage 
-            ? 'bg-[#060b1c] text-slate-400 border-b-white/5' 
-            : 'bg-slate-50 text-slate-500 border-b-slate-150'
-        }`}
+        className="text-[10.5px] font-mono tracking-wider py-2 px-4 sm:px-6 lg:px-8 border-b flex flex-wrap justify-between items-center gap-2 transition-colors duration-300 bg-[#071426] text-slate-300 border-b-white/5"
       >
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1.5 font-medium">
-            <Globe className={`w-3.5 h-3.5 ${isDarkHeroPage ? 'text-teal-400' : 'text-indigo-600'}`} />
-            <span>HQ: Anantapur, Andhra Pradesh</span>
+            <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <span>NATIONAL HO: Anantapur, Andhra Pradesh</span>
           </span>
           <span className="hidden sm:flex items-center gap-1.5">
-            <PhoneCall className="w-3.5 h-3.5 text-emerald-500" />
-            <span>Academic Support Line: +91 94915 99523</span>
+            <PhoneCall className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Academic Support: +91 94915 99523</span>
           </span>
         </div>
         <div className="flex items-center gap-4 font-semibold">
-          <span className={`flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] border transition-colors ${
-            isDarkHeroPage 
-              ? 'bg-[#0d1c3a] border-slate-800 text-teal-300' 
-              : 'bg-indigo-50 border-indigo-100 text-indigo-700'
-          }`}>
-            <Activity className="w-3 h-3 text-emerald-500 animate-pulse" />
+          <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] border bg-[#0d1c3a] border-slate-800 text-[#D4AF37]">
+            <Activity className="w-3 h-3 text-[#D4AF37] animate-pulse" />
             IST: {currentTime}
           </span>
-          <span className="hidden md:inline text-rose-500 text-[10px]">
-            ● Academic Support Partner Live
+          <span className="hidden md:inline text-rose-400 text-[10px]">
+            ● National Education Infrastructure Direct Network Active
           </span>
         </div>
       </div>
@@ -120,15 +108,15 @@ export default function Header({ currentPage, setCurrentPage, openSearchOverlay 
             }}
             className="flex items-center gap-3 cursor-pointer group"
           >
-            <div className="w-10 h-10 bg-gradient-to-tr from-indigo-500 to-teal-500 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-505/25 transition-transform duration-300 group-hover:scale-105">
-              <Landmark className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 bg-gradient-to-tr from-[#D4AF37] to-[#f3e8ff] rounded-xl flex items-center justify-center shadow-lg shadow-[#D4AF37]/20 transition-transform duration-300 group-hover:scale-105">
+              <Landmark className="w-5 h-5 text-[#0B1F3A]" />
             </div>
             <div>
-              <span className={`block text-[15px] font-extrabold tracking-wider font-display leading-none transition-colors duration-300 ${isDarkHeroPage ? 'text-white' : 'text-slate-900'}`}>
-                GNOSIS EDWORKS
+              <span className="block text-[15px] font-extrabold tracking-wider font-display leading-none text-white group-hover:text-[#D4AF37] transition-all">
+                GNOSISEDWORKS
               </span>
-              <span className={`block text-[8px] font-mono tracking-widest font-bold uppercase mt-1 transition-colors duration-300 ${isDarkHeroPage ? 'text-teal-400' : 'text-indigo-600'}`}>
-                Pvt. Ltd. • School Transformation Partner
+              <span className="block text-[8px] font-mono tracking-widest font-bold uppercase mt-1 text-[#D4AF37]">
+                PRIVATE LIMITED • ESTD INDIA
               </span>
             </div>
           </div>
@@ -147,12 +135,8 @@ export default function Header({ currentPage, setCurrentPage, openSearchOverlay 
                   }}
                   className={`px-3 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? isDarkHeroPage
-                        ? 'bg-white/10 text-white shadow-sm font-extrabold'
-                        : 'bg-indigo-50 text-indigo-700 shadow-xs'
-                      : isDarkHeroPage
-                        ? 'text-slate-300 hover:text-white hover:bg-white/5'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                      ? 'bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#D4AF37] shadow-sm font-extrabold'
+                      : 'text-slate-200 hover:text-[#D4AF37] hover:bg-white/5'
                   }`}
                 >
                   {item.label}
@@ -166,11 +150,7 @@ export default function Header({ currentPage, setCurrentPage, openSearchOverlay 
             <button
               id="search-trigger-btn"
               onClick={openSearchOverlay}
-              className={`p-2 rounded-full transition-all cursor-pointer ${
-                isDarkHeroPage 
-                  ? 'text-slate-400 hover:text-white hover:bg-white/5' 
-                  : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'
-              }`}
+              className="p-2 rounded-full transition-all cursor-pointer text-slate-300 hover:text-[#D4AF37] hover:bg-white/5"
               title="Search Corporate Index"
             >
               <Search className="w-5 h-5" />
@@ -181,10 +161,10 @@ export default function Header({ currentPage, setCurrentPage, openSearchOverlay 
                 setCurrentPage('contact');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="bg-[#6366f1] hover:bg-indigo-600 active:scale-95 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-md shadow-indigo-500/10 cursor-pointer transition-all"
+              className="bg-gradient-to-r from-[#D4AF37] to-[#F5D061] hover:from-[#F5D061] hover:to-[#D4AF37] active:scale-95 text-[#0B1F3A] font-extrabold px-5 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-md shadow-[#D4AF37]/10 cursor-pointer transition-all"
             >
               <PhoneCall className="w-3.5 h-3.5" />
-              <span>Get Free Briefing</span>
+              <span>Get Consultation</span>
             </button>
           </div>
 
@@ -218,11 +198,7 @@ export default function Header({ currentPage, setCurrentPage, openSearchOverlay 
       {mobileMenuOpen && (
         <div 
           id="mobile-navigation-drawer" 
-          className={`lg:hidden px-4 py-3 divide-y border-t transition-colors duration-300 ${
-            isDarkHeroPage 
-              ? 'bg-[#0A1128] border-slate-800 divide-slate-800 text-white' 
-              : 'bg-white border-slate-100 divide-slate-100 text-slate-850'
-          }`}
+          className="lg:hidden px-4 py-3 divide-y border-t bg-[#0B1F3A] border-[#D4AF37]/35 divide-slate-800 text-white"
         >
           <div className="py-2 space-y-1">
             {navItems.map((item) => {
@@ -238,12 +214,8 @@ export default function Header({ currentPage, setCurrentPage, openSearchOverlay 
                   }}
                   className={`block w-full text-left px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
                     isActive
-                      ? isDarkHeroPage
-                        ? 'bg-white/10 text-white border-l-4 border-teal-405 border-teal-400'
-                        : 'bg-indigo-50 text-indigo-700 border-l-4 border-indigo-500'
-                      : isDarkHeroPage
-                        ? 'text-slate-300 hover:bg-white/5'
-                        : 'text-slate-600 hover:bg-slate-50'
+                      ? 'bg-[#D4AF37]/15 text-[#D4AF37] border-l-4 border-[#D4AF37]'
+                      : 'text-slate-300 hover:bg-white/5'
                   }`}
                 >
                   {item.label}
@@ -259,10 +231,10 @@ export default function Header({ currentPage, setCurrentPage, openSearchOverlay 
                 setMobileMenuOpen(false);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="w-full bg-[#6366f1] text-white font-extrabold py-3 rounded-xl flex items-center justify-center gap-2 px-4 shadow-md text-xs cursor-pointer"
+              className="w-full bg-gradient-to-r from-[#D4AF37] to-[#F5D061] text-[#0B1F3A] font-extrabold py-3 rounded-xl flex items-center justify-center gap-2 px-4 shadow-md text-xs cursor-pointer"
             >
               <PhoneCall className="w-4 h-4" />
-              <span>Get B2B Consultation</span>
+              <span>Get Consultation</span>
             </button>
           </div>
         </div>

@@ -50,6 +50,7 @@ export interface InquiryFormInput {
   city: string;
   message: string;
   interestType: 'erp' | 'lms' | 'stem' | 'space' | 'franchise' | 'consulting' | 'general';
+  experienceYears?: string;
 }
 
 export interface InquiryRecord extends InquiryFormInput {

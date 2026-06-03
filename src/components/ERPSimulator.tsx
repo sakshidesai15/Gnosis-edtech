@@ -125,19 +125,19 @@ export default function ERPSimulator() {
   };
 
   return (
-    <div id="erp-interactive-root" className="bg-slate-900 rounded-xl border border-slate-800 shadow-2xl overflow-hidden">
+    <div id="erp-interactive-root" className="bg-white rounded-xl border border-slate-200 shadow-xl overflow-hidden text-slate-800">
       {/* Simulation Header */}
-      <div className="bg-slate-950 px-6 py-4 border-b border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div className="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-ping"></span>
-            <h3 className="text-sm font-mono text-teal-400 font-bold uppercase tracking-wider">Interactive Live Preview</h3>
+            <h3 className="text-sm font-mono text-indigo-650 font-bold uppercase tracking-wider">Interactive Live Preview</h3>
           </div>
-          <p className="text-white text-base font-bold mt-1">Gnosis Integrated ERP Simulator</p>
+          <p className="text-slate-900 text-base font-bold mt-1">Gnosis Integrated ERP Simulator</p>
         </div>
         
         {/* Role Toggles */}
-        <div className="flex bg-slate-900 border border-slate-800 p-1 rounded-lg gap-1">
+        <div className="flex bg-slate-100 border border-slate-200 p-1 rounded-lg gap-1">
           {(['principal', 'teacher', 'parent'] as const).map(r => (
             <button
               key={r}
@@ -145,8 +145,8 @@ export default function ERPSimulator() {
               onClick={() => setRole(r)}
               className={`px-3 py-1.5 text-xs font-bold rounded capitalize cursor-pointer transition-all ${
                 role === r
-                  ? 'bg-gradient-to-r from-teal-500 to-cyan-500 text-slate-950 shadow-md'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-indigo-600 text-white shadow'
+                  : 'text-slate-500 hover:text-slate-800'
               }`}
             >
               {r === 'parent' ? 'Parent Portal' : `${r} View`}

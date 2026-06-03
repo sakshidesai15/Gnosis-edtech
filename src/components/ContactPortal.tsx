@@ -16,7 +16,8 @@ export default function ContactPortal() {
     schoolName: '',
     city: '',
     message: '',
-    interestType: 'general'
+    interestType: 'general',
+    experienceYears: ''
   });
 
   const [formStatus, setFormStatus] = useState<string | null>(null);
@@ -77,7 +78,12 @@ export default function ContactPortal() {
     const updated = [newRecord, ...inquiries];
     saveInquiries(updated);
 
-    setFormStatus('✔ Inquiry submitted successfully! Our regional manager will call you within 2 hour.');
+    const isVeteran = formInput.experienceYears === '25+';
+    const statusMsg = isVeteran 
+      ? '🏆 VIP Direct Routing Activated: Because of your distinguished 25+ years of leadership background, your consultation request is placed in our fast-track queue. Founder & CEO Dr. Y. Madhusudhana Reddy will personally initiate contact with you within 30 minutes.'
+      : '✔ Inquiry submitted successfully! Our regional manager will call you within 2 hours.';
+
+    setFormStatus(statusMsg);
     setFormInput({
       name: '',
       email: '',
@@ -85,12 +91,13 @@ export default function ContactPortal() {
       schoolName: '',
       city: '',
       message: '',
-      interestType: 'general'
+      interestType: 'general',
+      experienceYears: ''
     });
 
     setTimeout(() => {
       setFormStatus(null);
-    }, 6000);
+    }, 10000); // Give them longer to read the VIP priority text
   };
 
   const handleDeleteInquiry = (id: string) => {
@@ -319,7 +326,7 @@ export default function ContactPortal() {
               <select
                 value={formInput.interestType}
                 onChange={(e) => setFormInput({ ...formInput, interestType: e.target.value as any })}
-                className="w-full bg-slate-950 text-white rounded border border-slate-800 px-3 py-2 text-xs outline-none"
+                className="w-full bg-slate-950 text-white rounded border border-slate-800 px-3 py-2 text-xs outline-none focus:border-teal-500"
               >
                 <option value="general">Select Primary Requirement...</option>
                 <option value="erp">Integrated School ERP & LMS Solutions</option>
@@ -329,6 +336,30 @@ export default function ContactPortal() {
                 <option value="consulting">Academic Consulting & Affiliation Support</option>
               </select>
             </div>
+
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">Director Desk Consultation Level</label>
+              <select
+                value={formInput.experienceYears}
+                onChange={(e) => setFormInput({ ...formInput, experienceYears: e.target.value })}
+                className="w-full bg-slate-950 text-white rounded border border-slate-800 px-3 py-2 text-xs outline-none focus:border-teal-500"
+              >
+                <option value="">Select Professional Experience...</option>
+                <option value="1-5">Academic Admin or Educator (1-5 Years)</option>
+                <option value="5-15">Senior Principal / Supervisor (5-15 Years)</option>
+                <option value="15-25">Institutional Board Trustee (15-25 Years)</option>
+                <option value="25+">Elite Veteran Leader / Founder (25+ Years Experience) 🗲 Direct MD Access</option>
+              </select>
+            </div>
+
+            {formInput.experienceYears === '25+' && (
+              <div className="md:col-span-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] p-3 rounded-xl flex items-center gap-3 text-xs animate-fade-in">
+                <Info className="w-5 h-5 shrink-0" />
+                <span>
+                  <strong>🏆 Distinguished 25+ Years Leadership Route Activated:</strong> Your request has been assigned high-priority sovereign-level escalation. Dr. Y. Madhusudhana Reddy (MD & Founder) will personally preside over this advisory session.
+                </span>
+              </div>
+            )}
 
             <div className="md:col-span-2">
               <label className="block text-xs text-slate-400 mb-1">Outline Specific Requirements</label>

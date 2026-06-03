@@ -163,8 +163,8 @@ export const LEADERSHIP_DATA: LeadershipMember[] = [
   {
     name: 'Dr. Y. Madhusudhana Reddy',
     role: 'Founder & Director',
-    experience: '20+ Years in Education Management',
-    bio: 'An education leader with over 20 years of experience in academic administration, institutional development, school leadership, and educational entrepreneurship. His vision is to build a modern education ecosystem where schools, teachers, students, and technology work together to create meaningful learning experiences and future-ready communities.',
+    experience: '25+ Years in Education Management',
+    bio: 'An education leader with over 25 years of experience in academic administration, institutional development, school leadership, and educational entrepreneurship. His vision is to build a modern education ecosystem where schools, teachers, students, and technology work together to create meaningful learning experiences and future-ready communities.',
     avatarUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=256&h=256'
   },
   {

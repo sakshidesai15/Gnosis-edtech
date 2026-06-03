@@ -1,115 +1,165 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Montserrat", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   
-  --color-primary: #0A1128;
-  --color-brand-blue: #0A2540;
-  --color-accent-indigo: #6366f1;
-  --color-accent-teal: #14b8a6;
-  --color-accent-violet: #8b5cf6;
+  --color-primary: #0B1F3A;
+  --color-gold: #D4AF37;
 }
 
 @layer base {
   body {
-    background-color: #fafbfc;
-    color: #1e293b;
+    background-color: #071426;
+    color: #F5F7FA;
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
 }
 
-/* Glassmorphism Styles */
-.glass-card {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(16px) saturate(120%);
-  -webkit-backdrop-filter: blur(16px) saturate(120%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+/* Luxury branding and gold typography classes */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFF 30%, #D4AF37 75%, #F5D061 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.glass-card-dark {
-  background: rgba(10, 25, 64, 0.45);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+.text-gold {
+  color: #D4AF37;
 }
 
-/* Glow effects and gradients */
-.glow-spot-indigo {
+/* Elegant radial corporate glow backdrop */
+.luxury-dark-bg {
+  background: radial-gradient(circle at 50% 0%, #152E52 0%, #0B1F3A 50%, #050E1A 100%);
+}
+
+.secondary-dark-bg {
+  background: linear-gradient(180deg, #0B1F3A 0%, #071426 100%);
+}
+
+/* Glassmorphism card designed with ultra-premium gold highlight borders */
+.glass-card-premium {
+  background: rgba(11, 31, 58, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4);
+}
+
+.glass-card-premium:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: 0 20px 50px 0 rgba(212, 175, 55, 0.1);
+  transform: translateY(-2px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth fade-in overlay glows for interactive nodes */
+.glow-spot-gold {
   position: absolute;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(99, 102, 241, 0) 70%);
-  filter: blur(40px);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0) 70%);
+  filter: blur(60px);
   pointer-events: none;
 }
 
-.glow-spot-teal {
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, rgba(20, 184, 166, 0.12) 0%, rgba(20, 184, 166, 0) 70%);
-  filter: blur(40px);
-  pointer-events: none;
+/* Infinitely rotating orbit dashboard visuals */
+@keyframes spin-slow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-/* Marquee infinite scroll for logos */
+.animate-spin-super-slow {
+  animation: spin-slow 25s linear infinite;
+}
+
+/* Real-time logo client marquee track */
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
 }
 
-.animate-marquee {
+.animate-marquee-gold {
   display: flex;
   width: max-content;
-  animation: marquee 25s linear infinite;
+  animation: marquee 30s linear infinite;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+/* Premium micro-transition mechanics */
+.premium-curve {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Card Hover Enhancements */
-.premium-card-shadow {
-  box-shadow: 0 4px 20px -2px rgba(10, 21, 60, 0.03), 0 2px 6px -1px rgba(10, 21, 60, 0.02);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.premium-card-shadow:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -4px rgba(10, 21, 60, 0.08), 0 4px 12px -2px rgba(10, 21, 60, 0.04);
-}
-
-/* Custom UI refinements */
-input, select, textarea {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Custom Scrollbar for premium tech feel */
+/* Customized scrollbar reflecting the luxury corporate palette */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #050E1A;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #1C365A;
+  border: 2px solid #050E1A;
   border-radius: 99px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #D4AF37;
 }
 
-/* Typography styles */
-.font-display {
-  font-family: var(--font-display);
+/* Dashboard simulators styling overrides that blend fully into our premium dark theme */
+#erp-interactive-root, #stem-sandbox-panel {
+  background-color: #071426 !important;
+  border: 1px solid rgba(212, 175, 55, 0.3) !important;
+  color: #F5F7FA !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+#erp-interactive-root select, #erp-interactive-root input, #erp-interactive-root textarea,
+#stem-sandbox-panel select, #stem-sandbox-panel input, #stem-sandbox-panel textarea {
+  background-color: #0B1F3A !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(212, 175, 55, 0.2) !important;
+}
+
+#erp-interactive-root select:focus, #erp-interactive-root input:focus, #erp-interactive-root textarea:focus,
+#stem-sandbox-panel select:focus, #stem-sandbox-panel input:focus, #stem-sandbox-panel textarea:focus {
+  border-color: #D4AF37 !important;
+  outline: none !important;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.25) !important;
+}
+
+#erp-interactive-root .bg-slate-950, #stem-sandbox-panel .bg-slate-950,
+#erp-interactive-root .bg-slate-900, #stem-sandbox-panel .bg-slate-900,
+#erp-interactive-root .bg-slate-50, #stem-sandbox-panel .bg-slate-50 {
+  background-color: #0B1F3A !important;
+  border-color: rgba(212, 175, 55, 0.1) !important;
+}
+
+#erp-interactive-root .text-slate-900, #stem-sandbox-panel .text-slate-900,
+#erp-interactive-root .text-slate-800, #stem-sandbox-panel .text-slate-800 {
+  color: #FFFFFF !important;
+}
+
+#erp-interactive-root .text-slate-500, #stem-sandbox-panel .text-slate-500,
+#erp-interactive-root .text-slate-600, #stem-sandbox-panel .text-slate-600 {
+  color: #CBD5E1 !important;
+}
+
+/* Golden buttons indicator states */
+#stem-sandbox-panel .bg-teal-500\/10, #erp-interactive-root .bg-teal-500\/10 {
+  background-color: rgba(212, 175, 55, 0.1) !important;
+  border-color: #D4AF37 !important;
+  color: #E2E8F0 !important;
+}
+
+#stem-sandbox-panel .bg-indigo-505\/25, #erp-interactive-root .bg-indigo-505\/25 {
+  background-color: rgba(212, 175, 55, 0.15) !important;
+  border-color: #D4AF37 !important;
+  color: #FFFFFF !important;
 }
