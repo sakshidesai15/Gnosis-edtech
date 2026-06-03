@@ -335,13 +335,13 @@ export default function App() {
           <div id="page-home" className="animate-fade-in luxury-dark-bg">
             
             {/* ULTRA-PREMIUM FUTURISTIC HERO SECTION */}
-            <section className="relative pt-24 pb-32 overflow-hidden border-b border-[#D4AF37]/10 bg-gradient-to-b from-[#0B1F3A] to-[#071426]">
+            <section className="relative pt-10 pb-24 lg:pt-12 lg:pb-28 overflow-hidden border-b border-[#D4AF37]/10 bg-gradient-to-b from-[#0B1F3A] to-[#071426]">
               {/* Soft glow systems */}
               <div className="glow-spot-gold top-10 left-10"></div>
               <div className="glow-spot-gold bottom-10 right-10"></div>
               
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                   
                   {/* Left Column Text & Elite Corporate Intro */}
                   <div className="lg:col-span-7 space-y-8 text-left">
